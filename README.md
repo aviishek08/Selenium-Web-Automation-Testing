@@ -8,6 +8,8 @@ The project uses the **Page Object Model (POM)** design pattern to organize page
 
 It covers essential e-commerce workflows, including user login, product listing, sorting, shopping cart operations, and checkout.
 
+The project also includes automatic failure screenshot capture and HTML test reporting.
+
 ## Technologies Used
 
 - Python
@@ -47,6 +49,8 @@ selenium-automation-testing/
 │   └── test_checkout.py
 │
 ├── screenshots/
+│   └── test-report.png
+│
 ├── reports/
 ├── conftest.py
 ├── requirements.txt
@@ -59,8 +63,8 @@ selenium-automation-testing/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
-cd selenium-automation-testing
+git clone https://github.com/aviishek08/Selenium-Web-Automation-Testing.git
+cd Selenium-Web-Automation-Testing
 ```
 
 ### 2. Create a virtual environment
@@ -89,6 +93,17 @@ pip install -r requirements.txt
 pytest -v
 ```
 
+## Running Individual Test Modules
+
+You can also execute tests for specific application modules:
+
+```bash
+pytest tests/test_login.py -v
+pytest tests/test_products.py -v
+pytest tests/test_cart.py -v
+pytest tests/test_checkout.py -v
+```
+
 ## HTML Test Report
 
 Generate a detailed HTML test report using:
@@ -105,12 +120,22 @@ All 11 automated test cases passed successfully.
 
 ![Selenium Test Report](screenshots/test-report.png)
 
+## Automatic Failure Screenshots
+
+The project includes automatic screenshot capture when an automated test fails.
+
+- Screenshots are saved in the `screenshots/` directory.
+- Each screenshot is named after the failed test.
+- The screenshot functionality is configured in `conftest.py`.
+- Screenshots help identify and investigate UI-related test failures.
+
 ## Browser Configuration
 
 - Chrome browser
 - Headless execution (runs without displaying the browser window)
 - Selenium WebDriver
 - Explicit waits for synchronization with web elements
+- Handling stale element references
 
 ## Test Website
 
@@ -128,10 +153,12 @@ Demo credentials:
 - Implementing the Page Object Model
 - Locating and interacting with web elements
 - Handling form validation and user workflows
-- Using explicit waits
+- Using explicit waits and handling synchronization issues
+- Handling stale element references
+- Capturing screenshots when tests fail
 - Generating HTML test reports
 - Organizing a maintainable automation testing project
 
 ## Project Status
 
-Completed — 11 automated test cases passing.
+**Completed — 11 automated test cases passing.**
