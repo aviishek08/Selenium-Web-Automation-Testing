@@ -99,6 +99,12 @@ pytest -v --html=reports/report.html --self-contained-html
 
 Open `reports/report.html` in a browser to view the test results.
 
+### Test Execution Results
+
+All 11 automated test cases passed successfully.
+
+![Selenium Test Report](screenshots/test-report.png)
+
 ## Browser Configuration
 
 - Chrome browser
